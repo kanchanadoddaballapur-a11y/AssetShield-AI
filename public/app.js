@@ -329,7 +329,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const validBadge = document.getElementById('result-valid');
         
         document.getElementById('result-hash').value = data.fingerprint || 'N/A';
-        document.getElementById('result-ai').textContent = data.aiAnalysis || 'Analysis unavailable';
         document.getElementById('result-filename').textContent = data.filename || 'Unknown';
         document.getElementById('result-size').textContent = data.size ? data.size.toLocaleString() : '0';
         document.getElementById('result-type').textContent = data.type || 'Unknown';

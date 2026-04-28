@@ -4,7 +4,6 @@ const express = require('express');
 const cors = require('cors');
 const multer = require('multer');
 const crypto = require('crypto');
-const { GoogleGenerativeAI } = require('@google/generative-ai');
 
 const app = express();
 const port = 5001;
@@ -19,8 +18,6 @@ const upload = multer({ storage: multer.memoryStorage() });
 const originalAssets = {}; // Maps fingerprint -> original owner email
 const history = [];
 const complaints = [];
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 app.post('/upload', upload.single('file'), async (req, res) => {
     if (!req.file) {
@@ -38,22 +35,6 @@ app.post('/upload', upload.single('file'), async (req, res) => {
 
         let isDuplicate = !!originalAssets[fingerprint];
         
-        let aiAnalysis = "AI analysis unavailable. Fingerprint verification completed successfully.";
-
-        // Attempt Gemini AI Analysis
-        if (process.env.GEMINI_API_KEY) {
-            try {
-                const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-                const prompt = `A file named '${originalname}' of type '${mimetype}' and size ${size} bytes was uploaded. Based only on this metadata, provide a 1-2 sentence analysis of whether this could be an original or potentially duplicated/stolen digital asset.`;
-                const result = await model.generateContent(prompt);
-                const response = await result.response;
-                aiAnalysis = response.text().trim();
-            } catch (aiError) {
-                console.error("Gemini AI Error:", aiError);
-                aiAnalysis = "AI Error: " + aiError.message;
-            }
-        }
-
         const fileRecord = {
             fingerprint,
             filename: originalname,
@@ -75,7 +56,6 @@ app.post('/upload', upload.single('file'), async (req, res) => {
         res.json({
             fingerprint,
             isDuplicate,
-            aiAnalysis,
             filename: originalname,
             size,
             type: mimetype,
