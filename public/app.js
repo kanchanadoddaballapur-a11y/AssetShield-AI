@@ -28,6 +28,8 @@ function formatDate(isoString) {
 function checkAuth() {
     const user = JSON.parse(localStorage.getItem('assetShieldUser'));
     const isDashboard = window.location.pathname.includes('dashboard');
+    const landingHero = document.getElementById('landingHero');
+    const authSection = document.getElementById('authSection');
     
     if (user && !isDashboard) {
         window.location.href = '/dashboard.html';
@@ -51,6 +53,27 @@ function checkAuth() {
 // Initialization
 document.addEventListener('DOMContentLoaded', () => {
     checkAuth();
+
+    // =============== LANDING PAGE LOGIC ===============
+    const logoLink = document.getElementById('logoLink');
+    const enterApp = document.getElementById('enterApp');
+    const landingHero = document.getElementById('landingHero');
+    const authSection = document.getElementById('authSection');
+
+    function goToAuth() {
+        if (landingHero && authSection) {
+            landingHero.classList.add('fade-out');
+            setTimeout(() => {
+                landingHero.classList.add('hidden');
+                authSection.classList.remove('hidden');
+                authSection.style.opacity = '0';
+                setTimeout(() => authSection.style.opacity = '1', 50);
+            }, 800);
+        }
+    }
+
+    if (logoLink) logoLink.addEventListener('click', goToAuth);
+    if (enterApp) enterApp.addEventListener('click', goToAuth);
 
     // =============== AUTH LOGIC (index.html) ===============
     const signInForm = document.getElementById('signInForm');

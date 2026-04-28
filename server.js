@@ -43,7 +43,7 @@ app.post('/upload', upload.single('file'), async (req, res) => {
         // Attempt Gemini AI Analysis
         if (process.env.GEMINI_API_KEY) {
             try {
-                const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+                const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
                 const prompt = `A file named '${originalname}' of type '${mimetype}' and size ${size} bytes was uploaded. Based only on this metadata, provide a 1-2 sentence analysis of whether this could be an original or potentially duplicated/stolen digital asset.`;
                 const result = await model.generateContent(prompt);
                 const response = await result.response;

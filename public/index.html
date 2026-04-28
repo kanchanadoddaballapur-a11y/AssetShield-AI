@@ -3,24 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AssetShield AI - Detect Digital Asset Theft</title>
-    <meta name="description" content="AI-powered digital asset protection and duplicate detection system.">
+    <title>AssetShield AI - AI-Powered Asset Protection</title>
+    <meta name="description" content="AssetShield AI: State-of-the-art digital asset protection and duplicate detection.">
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="grid-bg"></div>
     
-    <div class="auth-container">
+    <!-- Landing Page Hero Section -->
+    <div class="landing-hero" id="landingHero">
+        <div class="hero-content">
+            <div class="logo-container" id="logoLink">
+                <img src="logo.png" alt="AssetShield Logo" class="main-logo">
+            </div>
+            <h1 class="glitch" data-text="ASSETSHIELD AI">ASSETSHIELD AI</h1>
+            <p class="hero-subtitle">The Future of Digital Asset Defense</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" id="enterApp">Secure Your Assets</button>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Explore ShieldX</span>
+            <div class="arrow-down"></div>
+        </div>
+    </div>
+
+    <div class="auth-container hidden" id="authSection">
         <div class="glass-card auth-card" id="signInCard">
             <div class="auth-header">
-                <h1>🛡️ AssetShield AI</h1>
-                <p>Protect. Detect. Defend.</p>
+                <h1>🛡️ AssetShield Login</h1>
+                <p>Welcome back, Operative.</p>
             </div>
             
             <form id="signInForm">
                 <div class="input-group">
                     <label for="signin-email">Email</label>
-                    <input type="email" id="signin-email" required placeholder="operative@system.net">
+                    <input type="email" id="signin-email" required placeholder="operative@shieldx.net">
                 </div>
                 <div class="input-group">
                     <label for="signin-password">Password</label>
@@ -30,14 +49,14 @@
             </form>
             
             <div class="text-center mt-1">
-                <a class="toggle-link" id="showSignUp">Don't have an account? Sign Up</a>
+                <a class="toggle-link" id="showSignUp">Register New Account</a>
             </div>
         </div>
 
         <div class="glass-card auth-card hidden" id="signUpCard">
             <div class="auth-header">
-                <h1>🛡️ AssetShield AI</h1>
-                <p>Register New Operative</p>
+                <h1>🛡️ AssetShield Join</h1>
+                <p>Initialize New Profile</p>
             </div>
             
             <form id="signUpForm">
@@ -47,7 +66,7 @@
                 </div>
                 <div class="input-group">
                     <label for="signup-email">Email</label>
-                    <input type="email" id="signup-email" required placeholder="neo@matrix.net">
+                    <input type="email" id="signup-email" required placeholder="neo@shieldx.net">
                 </div>
                 <div class="input-group">
                     <label for="signup-password">Password</label>
@@ -57,11 +76,11 @@
                     <label for="signup-confirm">Confirm Password</label>
                     <input type="password" id="signup-confirm" required placeholder="••••••••">
                 </div>
-                <button type="submit" class="btn btn-magenta" style="width: 100%;">Create Account</button>
+                <button type="submit" class="btn btn-magenta" style="width: 100%;">Initialize</button>
             </form>
             
             <div class="text-center mt-1">
-                <a class="toggle-link" id="showSignIn">Already have an account? Sign In</a>
+                <a class="toggle-link" id="showSignIn">Already Registered? Login</a>
             </div>
         </div>
     </div>
