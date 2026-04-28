@@ -56,23 +56,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =============== LANDING PAGE LOGIC ===============
     const logoLink = document.getElementById('logoLink');
+    const mainLogo = document.querySelector('.main-logo');
     const enterApp = document.getElementById('enterApp');
     const landingHero = document.getElementById('landingHero');
     const authSection = document.getElementById('authSection');
 
     function goToAuth() {
+        console.log("Navigating to auth section...");
         if (landingHero && authSection) {
             landingHero.classList.add('fade-out');
             setTimeout(() => {
                 landingHero.classList.add('hidden');
                 authSection.classList.remove('hidden');
                 authSection.style.opacity = '0';
-                setTimeout(() => authSection.style.opacity = '1', 50);
+                setTimeout(() => {
+                    authSection.style.opacity = '1';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 50);
             }, 800);
         }
     }
 
     if (logoLink) logoLink.addEventListener('click', goToAuth);
+    if (mainLogo) mainLogo.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToAuth();
+    });
     if (enterApp) enterApp.addEventListener('click', goToAuth);
 
     // =============== AUTH LOGIC (index.html) ===============

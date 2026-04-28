@@ -94,5 +94,5 @@ This document outlines the content for each slide of your presentation, followin
 ## 10. Links
 1.  **GitHub Public Repository**: [https://github.com/kanchanadoddaballapur-a11y/AssetShield-AI](https://github.com/kanchanadoddaballapur-a11y/AssetShield-AI)
 2.  **Demo Video Link**: [Your Recording]
-3.  **MVP Link**: [https://assetshield-ai-v1.loca.lt](https://assetshield-ai-v1.loca.lt)
-4.  **Working Prototype Link**: [https://assetshield-ai-v1.loca.lt](https://assetshield-ai-v1.loca.lt)
+3.  **MVP Link**: [https://assetshield-global-demo.loca.lt](https://assetshield-global-demo.loca.lt)
+4.  **Working Prototype Link**: [https://assetshield-global-demo.loca.lt](https://assetshield-global-demo.loca.lt)
